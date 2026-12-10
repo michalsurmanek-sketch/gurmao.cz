@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://jdprdcnxbxfzgrjjfflr.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="images/gurmao-hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/home-design-photography.webp" type="image/webp" fetchpriority="high">
 
   <!-- Compiled Tailwind CSS -->
   <link rel="stylesheet" href="tailwind.min.css">
@@ -192,13 +192,14 @@
       .hero-bg{ background-attachment: scroll; }
     }
   </style>
+  <link rel="stylesheet" href="homepage-editorial.css?v=20261210-1">
 </head>
-<body class="bg-gurmaoblack text-white overflow-x-hidden">
+<body class="home-editorial bg-gurmaoblack text-white overflow-x-hidden">
 
 <!-- HEADER / NAV -->
 <header class="sticky top-0 z-50 bg-gurmaoblack/80 backdrop-blur border-b border-white/10">
   <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="index.html" id="headerLogo" class="modal-title text-2xl transition-opacity duration-300">GUR<span class="text-gurmaogold">M</span>AO</a>
+    <a href="index.html" id="headerLogo" class="editorial-logo" aria-label="Gurmao – domů">GUR<span class="editorial-logo-mark">M</span>AO</a>
     
     <nav class="hidden md:flex gap-6 text-sm items-center">
       <!-- Search Box with Location -->
@@ -271,7 +272,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
       </button>
-      <button id="menuBtn" class="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-gurmaogold hover:text-gurmaogold transition" aria-label="Otevřít menu">☰</button>
+      <button id="menuBtn" class="w-11 h-11 rounded-full bg-white/5 border border-white/15 hover:border-gurmaogold hover:text-gurmaogold transition" aria-label="Otevřít menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
     </div>
     
     <!-- Mobile Search Box (hidden by default) -->
@@ -349,49 +350,48 @@
   </div>
 </div>
 
-<!-- HERO / VYHLEDÁVÁNÍ PODLE CHUTI -->
-<section class="hero-bg min-h-[calc(100dvh-65px)] flex flex-col items-center justify-center px-5 py-16 text-center relative overflow-hidden">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.15),transparent_70%)]"></div>
-
-  <div class="relative mb-5 inline-flex items-center gap-2 rounded-full border border-gurmaogold/30 bg-black/35 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-gurmaogold backdrop-blur">
-    Vyhledávač restaurací podle chuti
+<!-- Approved editorial homepage: live controls, original reference photography. -->
+<main id="mainContent">
+<section class="editorial-hero" aria-labelledby="editorialTitle">
+  <div class="editorial-intro">
+    <p class="editorial-eyebrow">Objev restaurace podle chuti</p>
+    <h1 id="editorialTitle">Na co máš<br>dnes <span>chuť?</span></h1>
+    <p class="editorial-subtitle">Skvělé jídlo. Přesně podle tebe.</p>
   </div>
-
-  <h1 class="relative max-w-4xl text-4xl leading-tight sm:text-5xl md:text-7xl">
-    Na co máš dnes <span class="text-gurmaogold">chuť?</span>
-  </h1>
-
-  <p class="relative mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg md:text-xl">
-    Napiš jídlo, kuchyni, město nebo atmosféru. Gurmao ti ukáže restaurace, které odpovídají tomu, co právě hledáš.
-  </p>
-
-  <form action="restaurace.html" method="get" role="search" class="relative mt-9 flex w-full max-w-3xl flex-col gap-3 rounded-[2rem] border border-white/15 bg-black/55 p-3 shadow-2xl backdrop-blur-md sm:flex-row sm:rounded-full">
-    <label for="heroSearchInput" class="sr-only">Hledat restauraci podle chuti, kuchyně, města nebo názvu</label>
-    <div class="flex min-w-0 flex-1 items-center gap-3 px-3 sm:px-4">
-      <svg class="h-5 w-5 flex-none text-gurmaogold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
-      </svg>
-      <input id="heroSearchInput" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Pizza, sushi, steak, Brno…" class="min-h-12 w-full min-w-0 bg-transparent text-base text-white outline-none placeholder:text-white/40" />
-    </div>
-    <button type="submit" class="min-h-12 rounded-full bg-gurmaogold px-7 font-semibold text-black shadow-glow transition hover:scale-[1.02] hover:bg-gurmaogold/90">
-      Najít restauraci
-    </button>
-  </form>
-
-  <div class="hero-discovery relative">
-    <div class="hero-count">Prohledáváme <strong aria-live="polite">…</strong> restaurací po celé ČR</div>
-    <div class="taste-heading"><span>Podle kuchyně</span></div>
-    <div class="taste-grid taste-grid-cuisine"><a class="taste-item" href="restaurace.html?q=pizza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20 20 5c3 5 3 10 0 15-4 2-8 2-11 0Z"/><path d="M12 17c3 1 6 1 9 0"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="9" r="1"/></svg><span>Pizza</span></a><a class="taste-item" href="restaurace.html?q=burger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10c1-4 4-6 7-6s6 2 7 6H5Z"/><path d="M4 13h16M5 16h14M5 19h14l-1 2H6l-1-2Z"/></svg><span>Burger</span></a><a class="taste-item" href="restaurace.html?q=sushi"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="9" rx="5" ry="3"/><path d="M4 9v5c0 2 2 3 5 3s5-1 5-3V9M18 4 11 20M21 5l-7 16"/></svg><span>Sushi</span></a><a class="taste-item" href="restaurace.html?q=steak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14c0-6 5-10 11-9 5 1 7 5 4 9-3 5-8 7-13 6-2-1-3-3-2-6Z"/><path d="M10 10c2-2 5-2 7-1M9 15c3 1 6 1 8-1"/></svg><span>Steak</span></a><a class="taste-item" href="restaurace.html?q=vegan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C6 18 5 11 6 5c5 1 9 4 10 9"/><path d="M13 21c0-7 3-12 8-15 1 7-2 13-8 15Z"/><path d="M9 10c3 3 4 6 4 11"/></svg><span>Vegan</span></a><a class="taste-item" href="restaurace.html?q=brunch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h12v5c0 4-3 6-6 6s-6-2-6-6v-5Z"/><path d="M17 12h2c2 0 3 1 3 3s-1 3-4 3h-1M8 7c-1-2 1-3 0-5M12 7c-1-2 1-3 0-5M16 7c-1-2 1-3 0-5"/></svg><span>Brunch</span></a><a class="taste-item" href="restaurace.html?q=italská"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c4-7 12-9 16-3-2 6-8 8-16 3Z"/><path d="M7 16c3-2 7-3 11-2M9 10c2 1 4 1 6 0"/></svg><span>Italská</span></a><a class="taste-item" href="restaurace.html?q=mexická"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c2-6 6-9 8-9s6 3 8 9H4Z"/><path d="M7 17h10M9 11l3 3 3-3"/></svg><span>Mexická</span></a><a class="taste-item" href="restaurace.html?q=česká"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18v-6h12v6M8 12V8h8v4M10 8V5h4v3"/></svg><span>Česká</span></a><a class="taste-item" href="restaurace.html?q=pivnice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h11v12H7c-1 0-2-1-2-2V7Z"/><path d="M16 9h3c2 0 3 2 3 4s-1 4-4 4h-2M8 4v3M11 4v3M14 4v3"/></svg><span>Pivnice</span></a><a class="taste-item" href="restaurace.html?q=fine dining"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18c0-6 3-10 6-10s6 4 6 10M12 5v3M9 5h6"/></svg><span>Fine Dining</span></a></div>
-    <div class="taste-heading taste-heading-mood"><span>Podle nálady a příležitosti</span></div>
-    <div class="taste-grid taste-grid-mood"><a class="taste-item" href="restaurace.html?q=romantika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S4 16 4 10c0-3 2-5 5-5 2 0 3 1 3 2 1-1 2-2 4-2 3 0 5 2 5 5 0 6-9 11-9 11Z"/></svg><span>Romantika</span></a><a class="taste-item" href="restaurace.html?q=pikantní"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c6 1 11-3 12-11-4 2-8 2-11 0 2 4 1 8-1 11Z"/><path d="M17 7c1-2 2-3 4-3"/></svg><span>Pikantní</span></a><a class="taste-item" href="restaurace.html?q=snídaně"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 5v3M5 10l3 2M19 10l-3 2"/></svg><span>Snídaně</span></a><a class="taste-item" href="restaurace.html?q=business lunch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg><span>Business lunch</span></a><a class="taste-item" href="restaurace.html?q=rodina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="12" cy="13" r="3"/><path d="M3 21c0-4 2-6 5-6M21 21c0-4-2-6-5-6M7 21c0-4 2-6 5-6s5 2 5 6"/></svg><span>Rodina</span></a><a class="taste-item" href="restaurace.html?q=zahrádka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c-4 0-7-3-7-7 4 0 7 3 7 7ZM12 16c4 0 7-3 7-7-4 0-7 3-7 7Z"/></svg><span>Zahrádka</span></a><a class="taste-item" href="restaurace.html?q=večer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19v-7h5v7M13 19V9h5v10M8 9h1M15 12h1M15 15h1"/><path d="M5 6c3 1 5 0 7-3"/></svg><span>Večer</span></a><a class="taste-item" href="restaurace.html?q=michelin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>Michelin</span></a><a class="taste-more" href="restaurace.html">Zobrazit více<br>kategorií →</a></div>
-  </div>
-
-  <div id="heroCTA" class="relative mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
-    <a href="restaurace.html" class="font-semibold text-white/80 transition hover:text-gurmaogold">Procházet všechny restaurace →</a>
-    <a href="mapa.html" class="font-semibold text-white/80 transition hover:text-gurmaogold">Otevřít mapu →</a>
-    <a id="heroLoginBtn" href="login.html" class="font-semibold text-white/80 transition hover:text-gurmaogold">Přihlásit se →</a>
+  <div class="editorial-dish" aria-hidden="true"><img src="images/home-design-photography.webp" width="864" height="1824" alt="" fetchpriority="high"></div>
+  <div class="editorial-actions">
+    <form action="restaurace.html" method="get" role="search" class="editorial-search">
+      <label for="heroSearchInput" class="sr-only">Jídlo, kuchyně nebo město</label>
+      <div class="editorial-search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+        <input id="heroSearchInput" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Jídlo, kuchyně nebo město">
+      </div>
+      <button type="submit">Najít restauraci <span aria-hidden="true">→</span></button>
+    </form>
+    <a class="editorial-nearby" href="restaurace.html?nearby=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Restaurace v okolí</span></a>
+    <nav class="editorial-chips" aria-label="Oblíbené kuchyně">
+      <a href="restaurace.html?q=pizza">Pizza</a><a href="restaurace.html?q=sushi">Sushi</a><a href="restaurace.html?q=steak">Steaky</a><a href="restaurace.html?q=%C4%8Desk%C3%A1">Česká kuchyně</a>
+    </nav>
   </div>
 </section>
+<section class="editorial-inspiration" aria-labelledby="inspirationTitle">
+  <div class="editorial-inspiration-inner">
+    <div class="editorial-section-heading"><h2 id="inspirationTitle">Dnes by ti mohlo chutnat</h2><p>Inspirace pro tvou další návštěvu.</p></div>
+    <div class="editorial-card-grid">
+      <article class="editorial-card editorial-card-1">
+        <div class="editorial-card-photo" aria-hidden="true"><img src="images/home-design-photography.webp" width="864" height="1824" alt="" loading="lazy"></div>
+        <a class="editorial-card-link" href="restaurace.html?q=italsk%C3%A1"><div class="editorial-card-copy"><h3>Italská kuchyně</h3><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Objev nové chutě</span></p></div></a>
+        <a class="editorial-card-heart" href="collections.html" aria-label="Otevřít můj výběr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></a>
+      </article>
+      <article class="editorial-card editorial-card-2">
+        <div class="editorial-card-photo" aria-hidden="true"><img src="images/home-design-photography.webp" width="864" height="1824" alt="" loading="lazy"></div>
+        <a class="editorial-card-link" href="restaurace.html?q=%C4%8Desk%C3%A1"><div class="editorial-card-copy"><h3>Moderní česká</h3><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Objev nové chutě</span></p></div></a>
+        <a class="editorial-card-heart" href="collections.html" aria-label="Otevřít můj výběr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
 
 <!-- ====== VYBER SI PODLE NÁLADY (HTML) ====== -->
 <section class="vibe-section">
@@ -689,7 +689,7 @@
 </footer>
 
 <script src="footer-legal-toggle.js"></script>
-<script src="app.js?v=20261117-nearby-1"></script>
+<script src="app.js?v=20260823-shared-4"></script>
 
 <!-- Structured Data (JSON-LD) for SEO -->
 <script type="application/ld+json">

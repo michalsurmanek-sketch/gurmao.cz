@@ -553,6 +553,7 @@ function initRestaurantsPage() {
   bind();
   loadFacets();
   loadResults(true);
+  if (params.get('nearby') === '1') requestLocation();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRestaurantsPage, { once: true });
