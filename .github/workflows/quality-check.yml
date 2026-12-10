@@ -33,30 +33,30 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --check supabase-client.js
-          node --check app.js
-          node --check auth-ui.js
-          node --check auth-guard.js
-          node --check admin-guard.js
-          node --check auth-redirect.js
-          node --check login-page.js
-          node --check homepage-runtime.js
-          node --check admin-dashboard-runtime.js
-          node --check header-search.js
-          node --check mapa.js
-          node --check restaurace.js
-          node --check feed-page.js
-          node --check ai-recommendations.js
-          node --check ai-form-runtime.js
-          node --check ai-redesign.js
-          node --check collections-page.js
-          node --check profile-page.js
-          node --check contact-form-runtime.js
-          node --check cookie-consent.js
-          node --check restaurant-card-enhancements.js
-          node --check restaurant-recommendation-card.js
-          node --check restaurant-detail-page.js
-          node --check service-worker.js
+          node --input-type=module --check < supabase-client.js
+          node --input-type=module --check < app.js
+          node --input-type=module --check < auth-ui.js
+          node --input-type=module --check < auth-guard.js
+          node --input-type=module --check < admin-guard.js
+          node --input-type=module --check < auth-redirect.js
+          node --input-type=module --check < login-page.js
+          node --input-type=module --check < homepage-runtime.js
+          node --input-type=module --check < admin-dashboard-runtime.js
+          node --input-type=module --check < header-search.js
+          node --input-type=module --check < mapa.js
+          node --input-type=module --check < restaurace.js
+          node --input-type=module --check < feed-page.js
+          node --input-type=module --check < ai-recommendations.js
+          node --input-type=module --check < ai-form-runtime.js
+          node --input-type=module --check < ai-redesign.js
+          node --input-type=module --check < collections-page.js
+          node --input-type=module --check < profile-page.js
+          node --input-type=module --check < contact-form-runtime.js
+          node --input-type=module --check < cookie-consent.js
+          node --input-type=module --check < restaurant-card-enhancements.js
+          node --input-type=module --check < restaurant-recommendation-card.js
+          node --input-type=module --check < restaurant-detail-page.js
+          node --input-type=module --check < service-worker.js
           node --check scripts/generate-sitemap.mjs
 
       - name: Run project tests

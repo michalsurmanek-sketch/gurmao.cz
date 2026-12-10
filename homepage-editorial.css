@@ -123,3 +123,5 @@ body.home-editorial{background:#10100f;color:#f8f2e5;font-family:Inter,system-ui
  .editorial-subtitle{margin-top:8px}
  .editorial-dish{margin-top:0}
 }
+
+@media(min-width:1100px){.editorial-card-heart{width:70px;right:3%;top:3%}}
